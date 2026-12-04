@@ -49,7 +49,7 @@ that HTT implements Separation logic as a shallow embedding in Rocq.
 - Coq namespace: `htt`
 - Related publication(s):
   - [Structuring the verification of heap-manipulating programs](https://software.imdea.org/~aleks/papers/reflect/reflect.pdf) doi:[10.1145/1706299.1706331](https://doi.org/10.1145/1706299.1706331)
-  - [Verifying graph algorithms in separation logic: A case for an algebraic approach](https://software.imdea.org/~aleks/icfp25/paper-sub.pdf) doi:[10.1145/3747510](https://doi.org/10.1145/3747510)
+  - [Verifying graph algorithms in separation logic: a case for an algebraic approach](https://software.imdea.org/~aleks/icfp25/paper-sub.pdf) doi:[10.1145/3747510](https://doi.org/10.1145/3747510)
 
 ## Building and installation instructions
 
