@@ -158,17 +158,14 @@ rewrite (perm_on_notin (i:=Interval -oo i) f H).
   suff: (z : nat) \notin Order.meet (Interval -oo i) (Interval i j).
   - by move/negP; apply; rewrite in_itvI Hz2.
   rewrite /Order.meet /= /Order.join /= /Order.meet /=.
-  move/ltW: Hij; rewrite bound_leEmeet=>/eqP->.
-  by rewrite itv_ge // -leNgt.
+  by rewrite itv_ge // -leNgt leIl.     
 rewrite (perm_on_notin (i:=Interval j +oo) f H).
 - rewrite disjoint_subset; apply/subsetP=>/= z.
   rewrite inE=>Hz; rewrite 3!inE; apply/negP=>Hz2.
   suff: (z : nat) \notin Order.meet (Interval i j) (Interval j +oo).
   - by move/negP; apply; rewrite in_itvI Hz.
-  rewrite /Order.meet /= /Order.meet /=.
-  move: (bound_lex1 j); rewrite bound_leEmeet=>/eqP->.
-  move/ltW: Hij; rewrite leEjoin=>/eqP->.
-  by rewrite itv_ge // -leNgt.
+  rewrite itv_ge // -leNgt.
+  by move: (bound_lex1 j); rewrite leEmeet=>/eqP ->; rw leUr.
 by rewrite /= perm_cat2l perm_cat2r.
 Qed.
 
