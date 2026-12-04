@@ -29,7 +29,7 @@ sequential composition, and the type for monadic unit combines the Hoare rules f
 program (in a small-footprint variant) and for variable assignment (adapted for functional
 variables). The connection reconciles dependent types with effects of state and exceptions and
 establishes Separation logic as a type theory for such effects. In implementation terms, it means
-that HTT implements Separation logic as a shallow embedding in Rocq.
+that HTT implements Separation logic as a shallow embedding in Coq.
 
 ## Meta
 
@@ -39,17 +39,14 @@ that HTT implements Separation logic as a shallow embedding in Rocq.
   - Alexander Gryzlov
   - Marcos Grandury
 - License: [Apache-2.0](LICENSE)
-- Compatible Rocq/Coq versions: 9.2
+- Compatible Coq versions: Coq 8.19 to 8.20
 - Additional dependencies:
-  - Rocq Core compiler engine
-  - Rocq Standard Library components
-  - [MathComp ssreflect 2.6 or later](https://math-comp.github.io)
-  - [Hierarchy Builder 1.7.0 or later](https://github.com/math-comp/hierarchy-builder)
+  - [MathComp ssreflect 2.2](https://math-comp.github.io)
   - [MathComp algebra](https://math-comp.github.io)
   - [MathComp fingroup](https://math-comp.github.io)
-  - [FCSL-PCM 2.3 or later](https://github.com/imdea-software/fcsl-pcm)
-  - [Dune](https://dune.build) 3.6 or later
-- Rocq/Coq namespace: `htt`
+  - [FCSL-PCM 2.0](https://github.com/imdea-software/fcsl-pcm)
+  - [Dune](https://dune.build) 2.5 or later
+- Coq namespace: `htt`
 - Related publication(s):
   - [Structuring the verification of heap-manipulating programs](https://software.imdea.org/~aleks/papers/reflect/reflect.pdf) doi:[10.1145/1706299.1706331](https://doi.org/10.1145/1706299.1706331)
 
@@ -117,15 +114,19 @@ The original version of HTT can be found [here](https://software.imdea.org/~alek
 
 * [Structuring the Verification of Heap-Manipulating Programs](http://software.imdea.org/~aleks/htt/reflect.pdf)
 
-  Aleksandar Nanevski, Viktor Vafeiadis and Josh Berfine. POPL 2010.
+  Aleksandar Nanevski, Viktor Vafeiadis and Josh Berdine. POPL 2010.
 
-  This paper introduces what is closest to the current structure of the implementation of HTT.
-  It puts emphasis on structuring programs and proofs together, rather than on attacking the
-  verification problem using proof automation. It carries out a large case study, verifying the
-  congruence closure algorithm of the Barcelogic SAT solver.
+  This paper introduces what is closest to the current structure of the implementation of HTT. It puts emphasis on structuring programs
+  and proofs together, rather than on attacking the verification
+  problem using proof automation. It argues that algebraic formulation
+  of heap disjointness (via PCM of heaps) leads to shorter
+  mechanizations compared to formulation with separating conjunction. It
+  implements the monadic theory using a predicate transformer. It
+  carries out a large case study, verifying the congruence closure
+  algorithm of the Barcelogic SAT solver.
 
-  The current implementation differs from what's explained in this paper, in that it uses unary,
-  rather than binary postconditions.
+  The current implementation differs from what's explained in this
+  paper, in that it uses unary, rather than binary postconditions.
 
 * [Partiality, State and Dependent Types](http://software.imdea.org/~aleks/htt/tlca11.pdf)
 
